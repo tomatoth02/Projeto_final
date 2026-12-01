@@ -1,14 +1,14 @@
 CREATE TABLE clientes (
     id_cliente SERIAL PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
-    telefone VARCHAR(20)
+    telefone CHAR(11)
 );
 
 CREATE TABLE produtos (
     id_produto SERIAL PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     tipo VARCHAR(20) NOT NULL,
-    preco NUMERIC(8,2) NOT NULL,
+    preco NUMERIC(5,2) NOT NULL,
     estoque INTEGER NOT NULL
 );
 
@@ -70,9 +70,6 @@ SELECT nome, preco
 FROM produtos
 ORDER BY preco ASC
 LIMIT 3;
-
-SELECT COUNT(*) AS quantidade_clientes
-FROM clientes;
 
 SELECT AVG(preco) AS preco_medio
 FROM produtos;
